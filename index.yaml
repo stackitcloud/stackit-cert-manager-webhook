@@ -2,6 +2,15 @@ apiVersion: v1
 entries:
   stackit-cert-manager-webhook:
   - apiVersion: v1
+    appVersion: v1.0.0
+    created: "2026-12-01T09:15:45.031546419Z"
+    description: A Helm chart for stackitcloud/stackit-cert-manager-webhook
+    digest: 24246aac1c0200820fec6d937580352f58c2cdac0b861ce364ca4261007f5345
+    name: stackit-cert-manager-webhook
+    urls:
+    - https://github.com/stackitcloud/stackit-cert-manager-webhook/releases/download/stackit-cert-manager-webhook-1.0.0/stackit-cert-manager-webhook-1.0.0.tgz
+    version: 1.0.0
+  - apiVersion: v1
     appVersion: v0.5.2
     created: "2026-11-06T13:15:53.841847825Z"
     description: A Helm chart for stackitcloud/stackit-cert-manager-webhook
@@ -208,4 +217,4 @@ entries:
     urls:
     - https://github.com/stackitcloud/stackit-cert-manager-webhook/releases/download/v0.2.0/stackit-cert-manager-webhook-0.2.0.tgz
     version: 0.2.0
-generated: "2026-11-06T13:15:53.842123018Z"
+generated: "2026-12-01T09:15:45.031696902Z"

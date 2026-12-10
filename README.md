@@ -1,9 +1,9 @@
 # STACKIT Webhook Integration for Cert Manager
 
 [![GoTemplate](https://img.shields.io/badge/go/template-black?logo=go)](https://github.com/golang-standards/project-layout)
-[![Go](https://img.shields.io/badge/go-1.27.3-blue?logo=go)](https://golang.org/)
+[![Go](https://img.shields.io/badge/go-1.27.5-blue?logo=go)](https://golang.org/)
 [![Helm](https://img.shields.io/badge/helm-3.x-blue?logo=helm)](https://helm.sh/)
-[![Kubernetes](https://img.shields.io/badge/kubernetes-1.37.2-blue?logo=kubernetes)](https://kubernetes.io/)
+[![Kubernetes](https://img.shields.io/badge/kubernetes-1.37.4-blue?logo=kubernetes)](https://kubernetes.io/)
 [![Cert Manager](https://img.shields.io/badge/cert--manager-1.21.3-blue?logo=cert-manager)](https://cert-manager.io/)
 [![Releases](https://img.shields.io/github/v/release/stackitcloud/stackit-cert-manager-webhook?include_prereleases)](https://github.com/stackitcloud/stackit-cert-manager-webhook/releases)
 [![CI](https://github.com/stackitcloud/stackit-cert-manager-webhook/actions/workflows/main.yml/badge.svg)](https://github.com/stackitcloud/stackit-cert-manager-webhook/actions/workflows/main.yml)

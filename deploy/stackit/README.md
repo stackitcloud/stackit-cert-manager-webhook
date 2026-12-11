@@ -50,8 +50,10 @@ A Helm chart for stackitcloud/stackit-cert-manager-webhook
 | service | object | `{"port":443,"type":"ClusterIP"}` | Configuration for the webhook service. |
 | service.port | int | `443` | port of the service. |
 | service.type | string | `"ClusterIP"` | type of the service. |
-| serviceAccount | object | `{"annotations":{}}` | Service Account |
-| serviceAccount.annotations | object | `{}` | service account annotations. Add workload-identity annotations here for WIF authentication. |
+| serviceAccount | object | `{"annotations":{},"create":true,"name":""}` | Service Account |
+| serviceAccount.annotations | object | `{}` | Annotations for the chart-created ServiceAccount. Configure externally managed accounts separately. |
+| serviceAccount.create | bool | `true` | Create the webhook ServiceAccount. Set to false to use an existing account; protect a chart-managed account from deletion before transferring ownership. |
+| serviceAccount.name | string | `""` | Name of the webhook ServiceAccount in the release namespace. An empty value uses the webhook fullname. |
 | stackitSaAuthentication | object | `{"enabled":false,"fileName":"sa.json","mountPath":"/var/run/secrets/stackit","secretAccessScope":"webhook","secretName":"stackit-sa-authentication"}` | Configuration for STACKIT Service Account authentication and dynamic secret RBAC scope. |
 | stackitSaAuthentication.enabled | bool | `false` | enabled flag for mounting the static STACKIT Service Account key JSON. |
 | stackitSaAuthentication.fileName | string | `"sa.json"` | key of the Service Account JSON within the secret. |

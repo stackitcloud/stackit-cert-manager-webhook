@@ -27,7 +27,11 @@ certManager:
 
 # -- Service Account
 serviceAccount:
-  # -- service account annotations. Add workload-identity annotations here for WIF authentication.
+  # -- Create the webhook ServiceAccount. Set to false to use an existing account; protect a chart-managed account from deletion before transferring ownership.
+  create: true
+  # -- Name of the webhook ServiceAccount in the release namespace. An empty value uses the webhook fullname.
+  name: ""
+  # -- Annotations for the chart-created ServiceAccount. Configure externally managed accounts separately.
   annotations: {}
 
 # -- Image information for the webhook.

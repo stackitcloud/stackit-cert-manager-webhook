@@ -28,7 +28,7 @@ spec:
 {{ toYaml . | nindent 8 }}
       {{- end }}
     spec:
-      serviceAccountName: {{ include "stackit-cert-manager-webhook.fullname" . }}
+      serviceAccountName: {{ include "stackit-cert-manager-webhook.serviceAccountName" . }}
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"

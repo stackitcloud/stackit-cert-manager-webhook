@@ -1,6 +1,6 @@
 # stackit-cert-manager-webhook
 
-![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-informational?style=flat-square) ![AppVersion: v1.0.0](https://img.shields.io/badge/AppVersion-v1.0.0-informational?style=flat-square)
+![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational?style=flat-square) ![AppVersion: v1.0.0](https://img.shields.io/badge/AppVersion-v1.0.0-informational?style=flat-square)
 
 A Helm chart for stackitcloud/stackit-cert-manager-webhook
 
@@ -50,8 +50,10 @@ A Helm chart for stackitcloud/stackit-cert-manager-webhook
 | service | object | `{"port":443,"type":"ClusterIP"}` | Configuration for the webhook service. |
 | service.port | int | `443` | port of the service. |
 | service.type | string | `"ClusterIP"` | type of the service. |
-| serviceAccount | object | `{"annotations":{}}` | Service Account |
-| serviceAccount.annotations | object | `{}` | service account annotations. Add workload-identity annotations here for WIF authentication. |
+| serviceAccount | object | `{"annotations":{},"create":true,"name":""}` | Service Account |
+| serviceAccount.annotations | object | `{}` | service account annotations. Add workload-identity annotations here for WIF authentication. Ignored if create is false. |
+| serviceAccount.create | bool | `true` | whether the chart creates the service account. Set to false to use an existing one, e.g. managed by Terraform. It must exist in the release namespace. |
+| serviceAccount.name | string | `""` | name of the service account. Defaults to the fullname of the webhook, also if create is false. |
 | stackitSaAuthentication | object | `{"enabled":false,"fileName":"sa.json","mountPath":"/var/run/secrets/stackit","secretAccessScope":"webhook","secretName":"stackit-sa-authentication"}` | Configuration for STACKIT Service Account authentication and dynamic secret RBAC scope. |
 | stackitSaAuthentication.enabled | bool | `false` | enabled flag for mounting the static STACKIT Service Account key JSON. |
 | stackitSaAuthentication.fileName | string | `"sa.json"` | key of the Service Account JSON within the secret. |

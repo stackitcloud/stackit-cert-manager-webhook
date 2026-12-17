@@ -1,3 +1,4 @@
+{{- if .Values.serviceAccount.create }}
 apiVersion: v1
 kind: ServiceAccount
 {{- with .Values.imagePullSecrets }}
@@ -5,7 +6,7 @@ imagePullSecrets:
   {{- toYaml . | nindent 2 }}
 {{- end }}
 metadata:
-  name: {{ include "stackit-cert-manager-webhook.fullname" . }}
+  name: {{ include "stackit-cert-manager-webhook.serviceAccountName" . }}
   namespace: {{ .Release.Namespace | quote }}
   labels:
     app: {{ include "stackit-cert-manager-webhook.name" . }}
@@ -17,6 +18,7 @@ metadata:
     {{- . | toYaml | nindent 4 }}
   {{- end }}
 ---
+{{- end }}
 # Grant the webhook permission to read the ConfigMap containing the Kubernetes
 # apiserver's requestheader-ca-certificate.
 # This ConfigMap is automatically created by the Kubernetes apiserver.
@@ -37,7 +39,7 @@ roleRef:
 subjects:
   - apiGroup: ""
     kind: ServiceAccount
-    name: {{ include "stackit-cert-manager-webhook.fullname" . }}
+    name: {{ include "stackit-cert-manager-webhook.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 ---
 # apiserver gets the auth-delegator role to delegate auth decisions to
@@ -58,7 +60,7 @@ roleRef:
 subjects:
   - apiGroup: ""
     kind: ServiceAccount
-    name: {{ include "stackit-cert-manager-webhook.fullname" . }}
+    name: {{ include "stackit-cert-manager-webhook.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 ---
 # Grant cert-manager permission to validate using our apiserver
@@ -160,7 +162,7 @@ roleRef:
 subjects:
   - apiGroup: ""
     kind: ServiceAccount
-    name: {{ include "stackit-cert-manager-webhook.fullname" . }}
+    name: {{ include "stackit-cert-manager-webhook.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 {{- else }}
 apiVersion: rbac.authorization.k8s.io/v1
@@ -180,7 +182,7 @@ roleRef:
 subjects:
   - apiGroup: ""
     kind: ServiceAccount
-    name: {{ include "stackit-cert-manager-webhook.fullname" . }}
+    name: {{ include "stackit-cert-manager-webhook.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 {{- end }}
 {{- end }}
@@ -220,5 +222,5 @@ roleRef:
 subjects:
   - apiGroup: ""
     kind: ServiceAccount
-    name: {{ include "stackit-cert-manager-webhook.fullname" . }}
+    name: {{ include "stackit-cert-manager-webhook.serviceAccountName" . }}
     namespace: {{ .Release.Namespace | quote }}

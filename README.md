@@ -163,6 +163,14 @@ If your cluster supports Workload Identity Federation (e.g., SKE clusters), you 
      secretAccessScope: none
    ```
 
+   To manage the ServiceAccount outside of the chart (e.g., with Terraform), set `serviceAccount.create=false`. The ServiceAccount must exist in the release namespace and carry the annotation above, since `serviceAccount.annotations` is ignored in this case:
+   ```yaml
+   # values.yaml
+   serviceAccount:
+     create: false
+     name: my-existing-service-account # defaults to the chart's fullname
+   ```
+
 2. **Configure the `ClusterIssuer`:**
    Either omit auth fields to let `DefaultAuth` pick up the projected WIF environment automatically, or explicitly enforce WIF:
    ```yaml

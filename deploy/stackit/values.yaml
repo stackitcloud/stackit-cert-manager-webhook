@@ -27,7 +27,11 @@ certManager:
 
 # -- Service Account
 serviceAccount:
-  # -- service account annotations. Add workload-identity annotations here for WIF authentication.
+  # -- whether the chart creates the service account. Set to false to use an existing one, e.g. managed by Terraform. It must exist in the release namespace.
+  create: true
+  # -- name of the service account. Defaults to the fullname of the webhook, also if create is false.
+  name: ""
+  # -- service account annotations. Add workload-identity annotations here for WIF authentication. Ignored if create is false.
   annotations: {}
 
 # -- Image information for the webhook.

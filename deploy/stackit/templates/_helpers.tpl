@@ -25,6 +25,15 @@ If release name contains chart name it will be used as a full name.
 {{- end -}}
 
 {{/*
+Name of the ServiceAccount used by the webhook.
+Falls back to the fullname, also when serviceAccount.create is false, so that the
+webhook's RBAC is never bound to the namespace's "default" ServiceAccount.
+*/}}
+{{- define "stackit-cert-manager-webhook.serviceAccountName" -}}
+{{- default (include "stackit-cert-manager-webhook.fullname" .) .Values.serviceAccount.name -}}
+{{- end -}}
+
+{{/*
 Create chart name and version as used by the chart label.
 */}}
 {{- define "stackit-cert-manager-webhook.chart" -}}

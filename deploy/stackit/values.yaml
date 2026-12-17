@@ -29,6 +29,8 @@ certManager:
 serviceAccount:
   # -- service account annotations. Add workload-identity annotations here for WIF authentication.
   annotations: {}
+  # -- if set to false, the user is supposed to create it elsewhere.
+  create: true
 
 # -- Image information for the webhook.
 image:
